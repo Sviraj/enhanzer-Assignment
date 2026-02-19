@@ -1,0 +1,92 @@
+<div class="book-list-container">
+  <header class="header">
+    <h1>📚 Book Management System</h1>
+    <button class="btn btn-primary" (click)="onAddBook()">
+      <span class="icon">+</span> Add New Book
+    </button>
+  </header>
+
+  <!-- Error Message -->
+  @if (error()) {
+    <div class="alert alert-error">
+      <span class="alert-icon">⚠️</span>
+      <span>{{ error() }}</span>
+      <button class="alert-close" (click)="error.set(null)">×</button>
+    </div>
+  }
+
+  <!-- Loading Indicator -->
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading books...</p>
+    </div>
+  }
+
+  <!-- Book Form Modal -->
+  @if (showForm()) {
+    <div class="modal-overlay" (click)="onFormCancel()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <app-book-form
+          [book]="selectedBook()"
+          (save)="onFormSave()"
+          (cancel)="onFormCancel()">
+        </app-book-form>
+      </div>
+    </div>
+  }
+
+  <!-- Books Grid -->
+  @if (!loading() && books().length > 0) {
+    <div class="books-grid">
+      @for (book of books(); track book.id) {
+        <div class="book-card">
+          <div class="book-header">
+            <h3 class="book-title">{{ book.title }}</h3>
+            <div class="book-actions">
+              <button class="btn-icon btn-edit" (click)="onEditBook(book)" title="Edit">
+                ✏️
+              </button>
+              <button class="btn-icon btn-delete" (click)="onDeleteBook(book)" title="Delete">
+                🗑️
+              </button>
+            </div>
+          </div>
+          
+          <div class="book-details">
+            <div class="detail-row">
+              <span class="label">Author:</span>
+              <span class="value">{{ book.author }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">ISBN:</span>
+              <span class="value">{{ book.isbn }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Published:</span>
+              <span class="value">{{ formatDate(book.publicationDate) }}</span>
+            </div>
+          </div>
+
+          <div class="book-footer">
+            <small class="text-muted">
+              Added: {{ formatDate(book.createdAt || book.publicationDate) }}
+            </small>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Empty State -->
+  @if (!loading() && books().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📚</div>
+      <h2>No Books Yet</h2>
+      <p>Start building your library by adding your first book!</p>
+      <button class="btn btn-primary" (click)="onAddBook()">
+        <span class="icon">+</span> Add Your First Book
+      </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,118 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode() ? '✏️ Edit Book' : '➕ Add New Book' }}</h2>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-error">
+      <span class="alert-icon">⚠️</span>
+      <span>{{ error() }}</span>
+    </div>
+  }
+
+  <form [formGroup]="bookForm" (ngSubmit)="onSubmit()" novalidate>
+    <!-- Title Field -->
+    <div class="form-group">
+      <label for="title" class="form-label">
+        Title <span class="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="title"
+        formControlName="title"
+        class="form-control"
+        [class.error]="hasError('title', 'required') || hasError('title', 'minlength') || hasError('title', 'maxlength')"
+        placeholder="Enter book title"
+      />
+      @if (bookForm.get('title')?.touched && bookForm.get('title')?.errors) {
+        <div class="error-message">
+          {{ getErrorMessage('title') }}
+        </div>
+      }
+    </div>
+
+    <!-- Author Field -->
+    <div class="form-group">
+      <label for="author" class="form-label">
+        Author <span class="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="author"
+        formControlName="author"
+        class="form-control"
+        [class.error]="hasError('author', 'required') || hasError('author', 'minlength') || hasError('author', 'maxlength')"
+        placeholder="Enter author name"
+      />
+      @if (bookForm.get('author')?.touched && bookForm.get('author')?.errors) {
+        <div class="error-message">
+          {{ getErrorMessage('author') }}
+        </div>
+      }
+    </div>
+
+    <!-- ISBN Field -->
+    <div class="form-group">
+      <label for="isbn" class="form-label">
+        ISBN <span class="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="isbn"
+        formControlName="isbn"
+        class="form-control"
+        [class.error]="hasError('isbn', 'required') || hasError('isbn', 'pattern')"
+        placeholder="e.g., 978-0132350884"
+      />
+      @if (bookForm.get('isbn')?.touched && bookForm.get('isbn')?.errors) {
+        <div class="error-message">
+          {{ getErrorMessage('isbn') }}
+        </div>
+      }
+      <small class="form-hint">Enter ISBN-10 or ISBN-13 format</small>
+    </div>
+
+    <!-- Publication Date Field -->
+    <div class="form-group">
+      <label for="publicationDate" class="form-label">
+        Publication Date <span class="required">*</span>
+      </label>
+      <input
+        type="date"
+        id="publicationDate"
+        formControlName="publicationDate"
+        class="form-control"
+        [class.error]="hasError('publicationDate', 'required')"
+      />
+      @if (bookForm.get('publicationDate')?.touched && bookForm.get('publicationDate')?.errors) {
+        <div class="error-message">
+          {{ getErrorMessage('publicationDate') }}
+        </div>
+      }
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="onCancel()"
+        [disabled]="submitting()"
+      >
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="submitting()"
+      >
+        @if (submitting()) {
+          <span class="spinner-small"></span>
+          <span>Saving...</span>
+        } @else {
+          <span>{{ isEditMode() ? 'Update Book' : 'Add Book' }}</span>
+        }
+      </button>
+    </div>
+  </form>
+</div>
